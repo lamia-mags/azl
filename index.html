@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Check</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#ff4d6d,#ff9a9e);
+}
+
+.box{
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+button{
+  padding: 10px 22px;
+  margin: 8px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover{
+  background:#e63956;
+}
+
+.check{
+  font-size:18px;
+  margin:15px 0;
+}
+
+#final{
+  display:none;
+}
+
+/* النوت */
+.note{
+  background:#fff0f3;
+  padding:30px;
+  border-radius:20px;
+  width:340px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+  position:relative;
+}
+
+.note:before{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:60px;
+  height:20px;
+  background:#ff4d6d;
+  border-radius:0 0 10px 10px;
+}
+
+.note h2{
+  color:#ff4d6d;
+}
+
+.note p{
+  font-size:18px;
+  line-height:1.7;
+}
+
+a{
+  display:inline-block;
+  margin-top:15px;
+  color:#ff4d6d;
+  font-weight:bold;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="box" id="step1">
+  <h2>Security Check 🤖</h2>
+
+  <div class="check">
+    <input type="checkbox" id="cb">
+    <label for="cb"> sorry · sory · sorre 💔</label>
+  </div>
+
+  <button onclick="go()">Continue</button>
+</div>
+
+<!-- STEP 2 (بس Sorry) -->
+<div class="box" id="step2" style="display:none;">
+  <h2>Final Step 🔐</h2>
+
+  <button onclick="ok()">Sorry</button>
+  <button onclick="ok()">Sory</button>
+  <button onclick="ok()">Sorre</button>
+</div>
+
+<!-- FINAL NOTE -->
+<div id="final">
+  <div class="note">
+    <h2>عزوزي 🤍</h2>
+
+    <p>
+      انا اسفة <br><br>
+      احبك قد الدنيا كلها <br>
+      وانت دنيتي كلها <br><br>
+      ما ابغا اكمل حياتي دقيقة بدونك <br><br>
+      ممكن ننام سوا اليوم؟ 
+    </p>
+
+    <a href="https://www.youtube.com/watch?v=qz3w5BszAQE&list=RDqz3w5BszAQE&start_radio=1" target="_blank">
+      🎵 افتح الأغنية
+    </a>
+  </div>
+</div>
+
+<script>
+function go(){
+  if(document.getElementById("cb").checked){
+    step1.style.display="none";
+    step2.style.display="block";
+  }else{
+    alert(" sorry 😢");
+  }
+}
+
+function ok(){
+  step2.style.display="none";
+  final.style.display="block";
+}
+</script>
+
+</body>
+</html>
